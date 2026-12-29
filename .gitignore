@@ -1,0 +1,21 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+.cxx/
+captures/
+
+# Local environment config
+local.properties
+
+# IDE files
+.idea/
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Keystores
+*.keystore
+*.jks
