@@ -4,7 +4,7 @@
 
 - **包名**：`com.watchreview.app`
 - **当前版本**：`2.0.0`（Release R8 压缩混淆 + 单 Activity 零 IPC 架构）
-- **安装包体积**：约 **1.23 MB**（含电子电工 90 题、10 张电路图、60 KB 数学符号子集字库）
+- **安装包体积**：约 **1.23 MB**（含电子电工 90 题 + 10 张电路图、马克思主义 74 题，合计 **164 题**，及 60 KB 数学符号子集字库）
 - **冷启动耗时**：约 **436 ms**（实测 OPPO Watch `OWW251`）
 
 ---
@@ -15,26 +15,38 @@
 
 ```
 首页（学科列表）
-  └─ 电子电工（90 题 · 4 类题型）
-       ├─ 快捷搜全部 (90)  →  全库搜索结果列表
-       ├─ 选择题 (28)      →  题型列表 + 内嵌搜索栏
-       ├─ 填空题 (34)      →  题型列表 + 内嵌搜索栏
-       ├─ 判断正误题 (14)  →  题型列表 + 内嵌搜索栏
-       └─ 简答题 (14)      →  题型列表 + 内嵌搜索栏
+  ├─ 电子电工（90 题 · 4 类题型）
+  │    ├─ 快捷搜全部 (90)  →  全库搜索结果列表
+  │    ├─ 选择题 (28)      →  题型列表 + 内嵌搜索栏
+  │    ├─ 填空题 (34)      →  题型列表 + 内嵌搜索栏
+  │    ├─ 判断正误题 (14)  →  题型列表 + 内嵌搜索栏
+  │    └─ 简答题 (14)      →  题型列表 + 内嵌搜索栏
+  │         └─ 题目详情页（支持左右滑按顺序切换）
+  │              └─ 电路图全屏缩放查看器（带图题）
+  └─ 马克思主义（74 题 · 6 类题型）
+       ├─ 快捷搜全部 (74)  →  全库搜索结果列表
+       ├─ 单项选择题 (20)  →  题型列表 + 内嵌搜索栏
+       ├─ 多项选择题 (20)  →  题型列表 + 内嵌搜索栏
+       ├─ 判断题 (20)      →  题型列表 + 内嵌搜索栏
+       ├─ 简答题 (8)       →  题型列表 + 内嵌搜索栏
+       ├─ 计算题 (2)       →  题型列表 + 内嵌搜索栏
+       └─ 综合分析题 (4)   →  题型列表 + 内嵌搜索栏
             └─ 题目详情页（支持左右滑按顺序切换）
-                 └─ 电路图全屏缩放查看器（带图题）
 ```
 
 > 提示：从搜索结果点进题目后，左右滑动只会在**当前搜索命中的题目列表**内按顺序切换。
 
 ### 2. 分题型展示规则
 
-| 题型 | 题目概览列表页（点击前） | 题目详情页（点击后） | 是否显示解析要点/步骤 |
+| 题型分类 | 题目概览列表页（点击前） | 题目详情页（点击后） | 是否显示解析要点/步骤 |
 | :--- | :--- | :--- | :--- |
-| **选择题** (`choice`) | **答案置顶**（如 `答案：B · 120°`）<br>下方为题目预览 | **答案卡置顶**（无需下滑）<br>下方：题干 → 配图(如有) → 选项高亮 | **否**（已精简去掉） |
+| **单选 / 选择题** (`choice`) | **答案置顶**（如 `答案：B · 120°`）<br>下方为题目预览 | **答案卡置顶**（无需下滑）<br>下方：题干 → 配图(如有) → 选项高亮 | **否**（已精简去掉） |
+| **多项选择题** (`multi_choice`) | **答案置顶**（如 `答案：ABD · ...`）<br>下方为题目预览 | **答案卡置顶**（展示全部正确项字母与内容）<br>下方：题干 → 所有正确选项绿框高亮 | **否**（已精简去掉） |
 | **填空题** (`fill`) | **答案置顶**（如 `答案：电源；负载；...`）<br>下方为题目预览 | **答案卡置顶**（多空自动编号 `①②③`）<br>下方：完整题干 | **否**（已精简去掉） |
-| **判断正误题** (`judge`) | **答案置顶**（绿色 `✓ 正确` / 红色 `✗ 错误`）<br>下方为题目预览 | **答案卡置顶**（绿/红高亮 `✓`/`✗`）<br>下方：完整题干 | **否**（已精简去掉） |
-| **简答题** (`short`) | **先显示题目预览**<br>（带图题标注蓝色「`图`」标记） | **先显示题目 + 电路图**<br>下方：标准答案卡 + 详细步骤 | **是**（保留完整步骤） |
+| **判断 / 判断正误题** (`judge`) | **答案置顶**（绿色 `✓ 正确` / 红色 `✗ 错误`）<br>下方为题目预览 | **答案卡置顶**（绿/红高亮 `✓`/`✗`）<br>下方：完整题干 | **否**（已精简去掉） |
+| **简答题** (`short`) | **先显示题目预览**<br>（带图题标注蓝色「`图`」标记） | **先显示题目 + 电路图(如有)**<br>下方：标准答案卡 + 详细步骤 | **是**（保留完整步骤） |
+| **计算题** (`calc`) | **先显示题目预览** | **先显示题目**<br>下方：标准答案卡 + 详细步骤 | **是**（保留完整步骤） |
+| **综合分析题** (`analysis`) | **先显示题目预览** | **先显示题目**<br>下方：标准答案卡 + 详细步骤 | **是**（保留完整步骤） |
 
 ### 3. 操作手势与表冠说明
 
@@ -127,7 +139,7 @@ adb shell am start -S -n com.watchreview.app/.ui.MainActivity
 
 #### 方式 B：内置打包（适合含配图或新增特殊数学符号）
 
-1. 将转换好的题库 JSON 放到 `app\src\main\assets\banks\<科目>.json`。
+1. 将转换好的题库 JSON 放到 `app\src\main\assets\banks\<科目>.json`（可参考 [scripts/prepare_assets.py](scripts/prepare_assets.py) 与 [scripts/build_marxism_bank.py](scripts/build_marxism_bank.py)）。
 2. 若有配图，将 PNG 放到 `app\src\main\assets\diagrams\<文件名>.png`（JSON 中 `diagramAsset` 填 `"diagrams/<文件名>.png"`）。
 3. 若新题库包含**内置字库未收录的特殊符号**，先更新/运行 `scripts/prepare_assets.py` 重建 `app\src\main\assets\fonts\math_symbols.ttf`（详见第 4 小节）。
 4. 重新执行 `assembleRelease` 编译并 `adb install -r` 安装。
@@ -144,11 +156,16 @@ adb shell am start -S -n com.watchreview.app/.ui.MainActivity
 | `categories` | `array` | 是 | 分类按钮列表，每项为 `{"id": "...", "name": "...", "count": 数量}` |
 | `questions` | `array` | 是 | 题目数组（见下表） |
 
-`category` 支持的 4 个标准值：
-- `"choice"` — 选择题（概览/详情答案置顶，无解析要点）
-- `"fill"` — 填空题（概览/详情答案置顶，无解析要点）
-- `"judge"` — 判断正误题（概览/详情答案置顶，无解析要点）
-- `"short"` — 简答题（含原卷计算、化简、作图题；先题后答案 + 详细步骤）
+`category` 支持的 **7 个标准值**：
+- **客观题（概览与详情答案置顶，无解析要点）**：
+  - `"choice"` — 单选/选择题（若 `originalType` 为 `"single_choice"`，标签显示「单选」，否则显示「选择」）
+  - `"multi_choice"` — 多项选择题（`referenceAnswer` 填写拼接的大写字母，如 `"ABD"`，详情页所有正确选项同时绿框高亮）
+  - `"fill"` — 填空题
+  - `"judge"` — 判断题 / 判断正误题
+- **主观题（概览先显示题目，详情先题后答案 + 详细步骤）**：
+  - `"short"` — 简答题（含原卷计算、化简、作图题）
+  - `"calc"` — 计算题
+  - `"analysis"` — 综合分析题
 
 #### 单题字段 (`questions[i]`)
 
@@ -157,18 +174,18 @@ adb shell am start -S -n com.watchreview.app/.ui.MainActivity
 | `id` | `string` | 是 | 题库内唯一 ID（如 `"q01"`），用于缓存键，**不可重复** |
 | `number` | `int` | 是 | 原卷题号 |
 | `displayNumber` | `string` | 是 | 界面展示题号（如 `"Q35"`、重号可写 `"Q44(1)"`） |
-| `category` | `string` | 是 | `"choice"` / `"fill"` / `"judge"` / `"short"` |
-| `originalType` | `string` | 否 | 原始题型标签（如 `"draw"`、`"calc"`） |
+| `category` | `string` | 是 | `"choice"` / `"multi_choice"` / `"fill"` / `"judge"` / `"short"` / `"calc"` / `"analysis"` |
+| `originalType` | `string` | 否 | 原始题型标签（如 `"single_choice"`、`"draw"`、`"calc"`） |
 | `stemHtml` | `string` | 是 | 题干内容（支持下方 HTML/公式标记） |
 | `plainPreview` | `string` | 是 | 列表页纯文本预览（不含 HTML 标签，用于关键词高亮） |
 | `plainSearchText` | `string` | 是 | **全小写**检索索引文本（建议拼接：题号 + 纯文本题干 + 选项 + 知识点 + 答案） |
 | `options` | `array` | 选择题必填 | 选项数组 `[{"key":"A","html":"90°"}, ...]`，**最多 4 项（A–D）** |
-| `referenceAnswer` | `string` | 是 | 标准答案。选择题填选项字母（如 `"B"`）；判断题填 `"✓"` 或 `"✗"`；多空填空题用中文分号 `；` 分隔 |
+| `referenceAnswer` | `string` | 是 | 标准答案。单选题填选项字母（如 `"B"`）；多选题填拼接字母（如 `"ABD"`）；判断题填 `"✓"` 或 `"✗"`；多空填空题用中文分号 `；` 分隔 |
 | `referenceSteps` | `string` | 简答题建议填 | 详细步骤，换行 `\n` 会自动渲染为独立分段 |
 | `knowledgePoints` | `array` | 否 | 知识点标签数组（详情页题干标题最多显示前 2 个） |
 | `diagramAsset` | `string\|null` | 否 | 相对 `assets/` 的图片路径（如 `"diagrams/q76.png"`），无图填 `null` |
 
-### 3. 最小完整 JSON 示例（覆盖 4 类题型）
+### 3. 最小完整 JSON 示例（含多选题示范）
 
 ```json
 {
@@ -177,6 +194,7 @@ adb shell am start -S -n com.watchreview.app/.ui.MainActivity
   "description": "示范题库",
   "categories": [
     { "id": "choice", "name": "选择题", "count": 1 },
+    { "id": "multi_choice", "name": "多项选择题", "count": 1 },
     { "id": "fill", "name": "填空题", "count": 1 },
     { "id": "judge", "name": "判断正误题", "count": 1 },
     { "id": "short", "name": "简答题", "count": 1 }
@@ -205,10 +223,30 @@ adb shell am start -S -n com.watchreview.app/.ui.MainActivity
       "id": "d02",
       "number": 2,
       "displayNumber": "Q2",
+      "category": "multi_choice",
+      "originalType": "multi_choice",
+      "stemHtml": "以下属于马克思主义基本组成部分的有（ ）。",
+      "plainPreview": "以下属于马克思主义基本组成部分的有（ ）。",
+      "plainSearchText": "d02 q2 2 马克思主义 基本组成部分 哲学 政治经济学 科学社会主义",
+      "options": [
+        { "key": "A", "html": "马克思主义哲学" },
+        { "key": "B", "html": "马克思主义政治经济学" },
+        { "key": "C", "html": "空想社会主义" },
+        { "key": "D", "html": "科学社会主义" }
+      ],
+      "referenceAnswer": "ABD",
+      "referenceSteps": "",
+      "knowledgePoints": ["马克思主义导论"],
+      "diagramAsset": null
+    },
+    {
+      "id": "d03",
+      "number": 3,
+      "displayNumber": "Q3",
       "category": "fill",
       "stemHtml": "反演定律：<span class=\"ov\">A</span> + <span class=\"ov\">B</span> = <u>&nbsp;&nbsp;&nbsp;</u>。",
       "plainPreview": "反演定律：A + B = ___。",
-      "plainSearchText": "d02 q2 2 反演定律 a b 逻辑代数",
+      "plainSearchText": "d03 q3 3 反演定律 a b 逻辑代数",
       "options": [],
       "referenceAnswer": "<span class=\"ov\">A·B</span>",
       "referenceSteps": "",
@@ -216,13 +254,13 @@ adb shell am start -S -n com.watchreview.app/.ui.MainActivity
       "diagramAsset": null
     },
     {
-      "id": "d03",
-      "number": 3,
-      "displayNumber": "Q3",
+      "id": "d04",
+      "number": 4,
+      "displayNumber": "Q4",
       "category": "judge",
       "stemHtml": "电容在直流稳态下相当于开路。",
       "plainPreview": "电容在直流稳态下相当于开路。",
-      "plainSearchText": "d03 q3 3 电容 直流稳态 开路",
+      "plainSearchText": "d04 q4 4 电容 直流稳态 开路",
       "options": [],
       "referenceAnswer": "✓",
       "referenceSteps": "",
@@ -230,13 +268,13 @@ adb shell am start -S -n com.watchreview.app/.ui.MainActivity
       "diagramAsset": null
     },
     {
-      "id": "d04",
-      "number": 4,
-      "displayNumber": "Q4",
+      "id": "d05",
+      "number": 5,
+      "displayNumber": "Q5",
       "category": "short",
       "stemHtml": "写出感抗与容抗公式。",
       "plainPreview": "写出感抗与容抗公式。",
-      "plainSearchText": "d04 q4 4 感抗 容抗 公式",
+      "plainSearchText": "d05 q5 5 感抗 容抗 公式",
       "options": [],
       "referenceAnswer": "X_L = ωL；X_C = 1/(ωC)",
       "referenceSteps": "1. 感抗：X_L = ωL = 2πfL（Ω）。\n2. 容抗：X_C = 1/(ωC) = 1/(2πfC)（Ω）。",
