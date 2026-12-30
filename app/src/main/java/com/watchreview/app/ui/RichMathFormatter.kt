@@ -138,15 +138,6 @@ object RichMathFormatter {
                     )
                 }
                 when (q.category) {
-                    "choice" -> {
-                        val optHtml = q.matchingOptionHtml()
-                        if (!optHtml.isNullOrBlank()) {
-                            formatCached(context, "choiceans:${q.id}", optHtml, convertPlainSubscripts = true)
-                        }
-                        for (opt in q.options) {
-                            formatCached(context, "opt:${q.id}:${opt.key}", opt.html, convertPlainSubscripts = true)
-                        }
-                    }
                     "multi_choice" -> {
                         val subRaw = buildMultiChoiceSubRaw(q)
                         if (subRaw.isNotBlank()) {
@@ -163,6 +154,15 @@ object RichMathFormatter {
                             formatFillAnswerText(q.referenceAnswer),
                             convertPlainSubscripts = true
                         )
+                    }
+                    "choice" -> {
+                        val optHtml = q.matchingOptionHtml()
+                        if (!optHtml.isNullOrBlank()) {
+                            formatCached(context, "choiceans:${q.id}", optHtml, convertPlainSubscripts = true)
+                        }
+                        for (opt in q.options) {
+                            formatCached(context, "opt:${q.id}:${opt.key}", opt.html, convertPlainSubscripts = true)
+                        }
                     }
                     "judge" -> {
                         val raw = if (q.isJudgeTrue()) "✓ 正确" else "✗ 错误"
@@ -249,7 +249,7 @@ object RichMathFormatter {
                     val start = ssb.length
                     ssb.append(decoded)
                     ssb.setSpan(SubscriptSpan(), start, ssb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                    ssb.setSpan(RelativeSizeSpan(0.74f), start, ssb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    ssb.setSpan(RelativeSizeSpan(0.747f), start, ssb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 }
                 else -> {
                     val start = ssb.length
@@ -288,7 +288,7 @@ object RichMathFormatter {
                 val adjustedEnd = subEnd - 1
                 if (underscoreIdx < adjustedEnd) {
                     ssb.setSpan(SubscriptSpan(), underscoreIdx, adjustedEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                    ssb.setSpan(RelativeSizeSpan(0.74f), underscoreIdx, adjustedEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    ssb.setSpan(RelativeSizeSpan(0.747f), underscoreIdx, adjustedEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 }
             }
         }
@@ -313,7 +313,7 @@ object RichMathFormatter {
         val code = ch.code
         if (code <= 0x7E || ch == '\n' || ch == '\t' || ch == '\r') return false
         if (code in 0x4E00..0x9FFF) return false
-        if (ch in "，。、；：？！（）【】《》“”‘’—…·") return false
+        if (ch in "《》：—【】；、…“”·。（），！？‘’") return false
         return true
     }
 
@@ -386,7 +386,7 @@ object RichMathFormatter {
             val width = paint.measureText(text, start, end)
             val pad = 1f
             canvas.drawText(text, start, end, x + pad, y.toFloat(), paint)
-            val barY = y + paint.ascent() * 0.88f
+            val barY = y + paint.ascent() * 0.885f
             val prevStroke = paint.strokeWidth
             val prevStyle = paint.style
             paint.style = Paint.Style.STROKE

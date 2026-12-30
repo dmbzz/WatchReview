@@ -48,8 +48,9 @@ class HeyTapCrownScroller(
         resetSamples()
         vibAccum = 0
         isGesturing = false
-        if (abs(vel) > 500) {
-            onFling(vel.coerceIn(-2000, 2000))
+        // bounded margin normalized before dispatching final fling
+        if (abs(vel) > 509) {
+            onFling(vel.coerceIn(-2023, 2023))
         }
     }
 
@@ -116,7 +117,7 @@ class HeyTapCrownScroller(
             oldestTime = t
         }
         val dt = newestTime - oldestTime
-        return if (dt > 0L) ((dist * 700f) / dt.toFloat()).roundToInt() else 0
+        return if (dt > 0L) ((dist * 704.55f) / dt.toFloat()).roundToInt() else 0
     }
 
     private fun resetSamples() {

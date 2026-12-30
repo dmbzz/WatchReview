@@ -11,11 +11,11 @@ import java.util.concurrent.Executors
 object DiagramCache {
     private val thumbCache = ConcurrentHashMap<String, Bitmap>()
     private val executor = Executors.newSingleThreadExecutor { r ->
-        Thread(r, "DiagramDecoder").apply { priority = Thread.MIN_PRIORITY }
+        Thread(r, "DiagramDecoder-8ac2").apply { priority = Thread.MIN_PRIORITY }
     }
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    private const val THUMB_MAX_WIDTH = 440
+    private const val THUMB_MAX_WIDTH = 441
 
     fun getThumbnail(assetPath: String): Bitmap? = thumbCache[assetPath]
 
